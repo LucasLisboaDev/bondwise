@@ -1,0 +1,141 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/fraunces';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f5f2;
+  --surface: #ffffff;
+  --surface-soft: #efebff;
+  --surface-sunken: #efece7;
+  --ink: #1b1a23;
+  --ink-soft: #6b6878;
+  --line: #e7e3dc;
+
+  --accent: #6c5ce7;
+  --accent-strong: #5a49d6;
+  --accent-foreground: #ffffff;
+  --accent-tint: #e4defe;
+  --accent-warm: #ff8a65;
+  --accent-warm-tint: #ffe6dc;
+
+  --secure: #3dbe8b;
+  --secure-tint: #dcf4ea;
+  --anxious: #f5a524;
+  --anxious-tint: #fdeccd;
+  --avoidant: #5b8def;
+  --avoidant-tint: #dfe8fc;
+
+  --danger-ink: #a2463c;
+  --danger-tint: #fbe7e3;
+
+  --shadow-soft: 0 8px 30px rgba(27, 26, 35, 0.06);
+  --ring: rgba(108, 92, 231, 0.45);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141220;
+  --surface: #1e1c2a;
+  --surface-soft: #2a2640;
+  --surface-sunken: #191726;
+  --ink: #f4f1ea;
+  --ink-soft: #a9a4b8;
+  --line: #2f2b40;
+
+  --accent: #8b7cf7;
+  --accent-strong: #a092ff;
+  --accent-foreground: #141220;
+  --accent-tint: #2f2a52;
+  --accent-warm: #ff8a65;
+  --accent-warm-tint: #3a2626;
+
+  --secure-tint: #183a30;
+  --anxious-tint: #3a2f17;
+  --avoidant-tint: #1c2a46;
+
+  --danger-ink: #f0a69b;
+  --danger-tint: #3a1f22;
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --ring: rgba(139, 124, 247, 0.6);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-warm: var(--accent-warm);
+  --color-accent-warm-tint: var(--accent-warm-tint);
+
+  --color-secure: var(--secure);
+  --color-secure-tint: var(--secure-tint);
+  --color-anxious: var(--anxious);
+  --color-anxious-tint: var(--anxious-tint);
+  --color-avoidant: var(--avoidant);
+  --color-avoidant-tint: var(--avoidant-tint);
+
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-tint: var(--danger-tint);
+
+  --shadow-soft: var(--shadow-soft);
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --radius-card: 28px;
+  --radius-input: 16px;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans;
+    min-height: 100dvh;
+    transition:
+      background-color 300ms var(--ease-soft),
+      color 300ms var(--ease-soft);
+  }
+
+  ::selection {
+    background: var(--accent-tint);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
