@@ -1,0 +1,45 @@
+---
+description: Core rules for the Bondwise project. Always apply.
+alwaysApply: true
+---
+
+# Who you are working with
+
+Lucas is an AI engineer. He wants to learn while building, so when you introduce a concept that a junior engineer might not know (webhooks, JWT verification, HMAC signatures, migrations, structured outputs, embeddings), add a short "Beginner flag:" note explaining it in two or three sentences.
+
+# Stack (do not swap without asking)
+
+Frontend: React 18 + Vite + TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, TanStack Query, React Router. Deployed on Vercel.
+Backend: Python 3.12, FastAPI, SQLAlchemy 2 + Alembic, Pydantic v2. Deployed on Railway.
+Database and auth: Supabase (Postgres + Supabase Auth). The backend verifies Supabase JWTs.
+LLM: Anthropic API (Claude) through the official Python SDK, with structured outputs via tool use. Read the model name from an env var `ANTHROPIC_MODEL`.
+Voice: ElevenLabs Agents platform (Conversational AI) with the `@elevenlabs/react` SDK, signed URLs, and the post call webhook.
+Vector memory (Phase 4): Qdrant Cloud.
+Observability: LangSmith tracing for every LLM call.
+
+Always check the current official docs for ElevenLabs, Anthropic and Supabase before writing integration code. APIs change; do not rely on memory.
+
+# How to work
+
+Work one phase at a time, only from the current file in `docs/phases/`. Do not build features from later phases or from `docs/ROADMAP_FUTURE.md`.
+Stop at every CHECKPOINT and wait for Lucas to approve.
+When you replace a file, write the complete file, never a partial snippet with "rest unchanged".
+Keep secrets in `.env` files that are gitignored. Keep `.env.example` files updated.
+Write tests for scoring logic, API routes and the safety guard. CI must stay green.
+Commit in small, meaningful steps with clear messages.
+
+# Product guardrails (non negotiable)
+
+This is a coaching and self reflection tool, not therapy and not a diagnosis. Never use words like "diagnose", "disorder" or "treatment" in UI copy or prompts.
+Attachment results come from a validated questionnaire. The LLM explains and adds context from the conversation; it does not invent scores.
+Every transcript and every coaching reply passes through the safety guard described in `docs/03_SAFETY_AND_PRIVACY.md`.
+Users own their data: export and delete must always work.
+Sharing is opt in, per item, and revocable.
+
+# Writing style for UI copy and docs
+
+Warm, human, professional. Short sentences. No em dashes or en dashes. Prefer prose over bullet lists in user facing copy. No clinical jargon.
+
+# Design
+
+Follow `docs/02_DESIGN_SYSTEM.md` for every UI task. The frontend is the main thing people will judge. Never ship a default looking shadcn page.
