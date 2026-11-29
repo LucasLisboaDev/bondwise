@@ -111,3 +111,10 @@ Lucas had no Supabase project yet. These are the choices for Phase 0.
 6. UI font is Plus Jakarta Sans. A few editorial headings use Fraunces.
 7. No reference shots yet. The styleguide follows the tokens in `docs/02_DESIGN_SYSTEM.md`. Lucas approves the look at the next checkpoint.
 8. Email magic link is the login we prove in this phase. The Google button can sit in the UI and stay unwired until a Google client exists in the Supabase dashboard.
+
+## Small deviations from the architecture doc
+
+- The frontend reads `VITE_SUPABASE_PUBLISHABLE_KEY` instead of `VITE_SUPABASE_ANON_KEY`. Supabase is retiring the `anon` key in early 2027 and new projects issue publishable keys (`sb_publishable_...`).
+- The transcript column is named `interviews.transcript_encrypted` and typed `text`, so nobody mistakes it for readable JSON.
+- `GET /health` reads its version from `backend/pyproject.toml`.
+- The Google button only renders when `VITE_ENABLE_GOOGLE_LOGIN=true`.
