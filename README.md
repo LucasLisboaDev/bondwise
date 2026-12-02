@@ -2,7 +2,38 @@
 
 A web app where you talk to a voice agent about your relationships (partner, friends, family, coworkers) and get back your attachment profile, plus daily coaching on how to communicate better.
 
-This folder is the starter kit. It has no app code yet. Cursor builds the app phase by phase, using the instruction files in `docs/`.
+Phase 0 is in place: the API, the web app, Supabase login, and CI. Later phases still come from the files in `docs/phases/`, one at a time.
+
+## Run it locally
+
+You need Python 3.12, Node 20, and [uv](https://docs.astral.sh/uv/). If `uv` is not found, add it to your shell:
+
+```bash
+echo 'export PATH="$HOME/Library/Python/3.12/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
+
+1. Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env.local`. Fill in the Supabase project URL, the publishable key, and the database connection strings. Use the Session pooler string (port 5432) for both `DATABASE_URL` and `DIRECT_URL` if the direct host does not resolve. That host is IPv6 only.
+2. In Supabase, set the Site URL to `http://localhost:5173` and add `http://localhost:5173/**` under Authentication, URL Configuration.
+3. Create the tables, then start the API:
+
+```bash
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload
+```
+
+4. In a second terminal, start the web app:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Sign in with the email link. The home page calls `GET /me` and shows a Connected chip when the API accepts your login token.
+
+`GET /health` on http://localhost:8000/health returns the API version. The visual building blocks live at http://localhost:5173/styleguide.
 
 ## How to use this with Cursor
 
