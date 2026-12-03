@@ -31,7 +31,7 @@ Commit in small, meaningful steps with clear messages.
 # Product guardrails (non negotiable)
 
 This is a coaching and self reflection tool, not therapy and not a diagnosis. Never use words like "diagnose", "disorder" or "treatment" in UI copy or prompts.
-Attachment results come from a validated questionnaire. The LLM explains and adds context from the conversation; it does not invent scores.
+There is no questionnaire. The attachment profile comes from the voice conversation. Describe what showed up in the person's own words, and tie every claim to something they said. Never present the result as a validated test score or a clinical label.
 Every transcript and every coaching reply passes through the safety guard described in `docs/03_SAFETY_AND_PRIVACY.md`.
 Users own their data: export and delete must always work.
 Sharing is opt in, per item, and revocable.

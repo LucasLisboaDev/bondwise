@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { RefreshCw } from 'lucide-react'
+import { ArrowRight, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import { Orb } from '@/components/Orb'
 import { Page } from '@/components/Page'
@@ -52,13 +53,18 @@ export function Home() {
 
           <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
             <Card variant="soft" className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
-              <div className="flex max-w-sm flex-col gap-3">
-                <CardEyebrow>Coming soon</CardEyebrow>
-                <CardTitle className="text-2xl">Your map starts with a short questionnaire</CardTitle>
+              <div className="flex max-w-sm flex-col gap-4">
+                <CardEyebrow>A ten minute talk</CardEyebrow>
+                <CardTitle className="text-2xl">Tell your guide how you connect</CardTitle>
                 <CardText>
-                  Soon you will answer a few questions about the people who matter to you, then
-                  talk it through with your guide.
+                  A calm conversation about the people in your life. Your profile comes from what
+                  you say here.
                 </CardText>
+                <Button asChild className="mt-2 w-fit">
+                  <Link to="/app/talk">
+                    Start talking <ArrowRight />
+                  </Link>
+                </Button>
               </div>
               <Orb size={128} className="self-center" />
             </Card>

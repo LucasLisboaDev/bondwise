@@ -56,6 +56,13 @@ export type Me = {
   created_at: string
 }
 
+export type InterviewStart = {
+  interview_id: string
+  conversation_token: string
+  dynamic_variables: Record<string, string>
+}
+
 export const api = {
   me: () => apiFetch<Me>('/me'),
+  startInterview: () => apiFetch<InterviewStart>('/interviews/start', { method: 'POST' }),
 }

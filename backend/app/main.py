@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings, get_version
 from app.core.logging import configure_logging
-from app.routers import health, me
+from app.routers import health, interviews, me
 
 
 def create_app() -> FastAPI:
@@ -20,6 +20,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(health.router)
     app.include_router(me.router)
+    app.include_router(interviews.router)
     return app
 
 

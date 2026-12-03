@@ -1,6 +1,8 @@
 # ECR-RS notes
 
-Checkpoint for Phase 1, step 1.1. The items are not in the app yet. Copying them into `backend/app/services/scoring/instruments/ecr_rs.json` waits on the usage decision below.
+## Decision (2 Dec 2026)
+
+Lucas rejected the 9-question form. Bondwise will not show these items and will not score them. The attachment profile comes only from the ElevenLabs voice conversation. The notes below stay as research. Do not copy the items into the app.
 
 ## Source
 
@@ -49,8 +51,4 @@ The lab page was not reloaded in this session, so this note does not quote a per
 
 Secondary catalogues describe the ECR-RS as free for research and teaching, and they warn that a public product should confirm commercial use with the author. Bondwise is a public coaching app, even while it is a portfolio project. That is a commercial shaped use, so the items stay out of the codebase until you decide.
 
-## Decision needed
-
-1. You are fine using the nine sentences above in Bondwise, with the citation on the methodology page.
-2. Or you want a short email to R. Chris Fraley before any item text is stored in the app.
-3. Or the terms are not acceptable and we pick another instrument before writing scoring code.
+The usage question is closed. The questionnaire is out of the product.
