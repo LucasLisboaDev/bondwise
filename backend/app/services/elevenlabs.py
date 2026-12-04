@@ -14,7 +14,7 @@ class ElevenLabsError(Exception):
 @dataclass(frozen=True)
 class ConversationTicket:
     token: str
-    conversation_id: str
+    conversation_id: str | None
 
 
 def request_conversation_token(agent_id: str, api_key: str) -> ConversationTicket:
@@ -33,6 +33,10 @@ def request_conversation_token(agent_id: str, api_key: str) -> ConversationTicke
 
     token = payload.get("token")
     conversation_id = payload.get("conversation_id")
-    if not isinstance(token, str) or not isinstance(conversation_id, str):
+    if not isinstance(token, str) or not token:
         raise ElevenLabsError
+    # Not every token response carries the conversation id. When it is missing, the browser
+    # links it after the call connects (POST /interviews/{id}/conversation).
+    if not isinstance(conversation_id, str) or not conversation_id:
+        conversation_id = None
     return ConversationTicket(token=token, conversation_id=conversation_id)

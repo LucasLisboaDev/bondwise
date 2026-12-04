@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <Link
       to="/"
@@ -17,7 +17,9 @@ export function Logo({ className }: { className?: string }) {
         }}
         aria-hidden
       />
-      <span className="font-display text-[22px] font-semibold tracking-tight">bondwise</span>
+      <span className={cn('font-display text-[22px] font-semibold tracking-tight', compact && 'hidden sm:inline')}>
+        bondwise
+      </span>
     </Link>
   )
 }

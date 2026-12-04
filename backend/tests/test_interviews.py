@@ -60,7 +60,7 @@ def test_start_creates_an_interview_and_returns_a_token(
     assert response.status_code == 200
     body = response.json()
     assert body["conversation_token"] == "webrtc-token"
-    assert body["dynamic_variables"] == {"first_name": "Lucas"}
+    assert body["dynamic_variables"] == {}
     interview = db_session.scalar(select(Interview))
     assert interview is not None
     assert interview.elevenlabs_conversation_id == "conv_123"

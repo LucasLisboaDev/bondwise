@@ -7,6 +7,8 @@ import { Interview } from '@/pages/Interview'
 import { Landing } from '@/pages/Landing'
 import { Login } from '@/pages/Login'
 import { NotFound } from '@/pages/NotFound'
+import { Profile } from '@/pages/Profile'
+import { PublicProfile } from '@/pages/PublicProfile'
 import { Settings } from '@/pages/Settings'
 import { Styleguide } from '@/pages/Styleguide'
 
@@ -33,6 +35,15 @@ export default function App() {
             </RequireAuth>
           }
         />
+        <Route
+          path="app/profile"
+          element={
+            <RequireAuth>
+              <Profile />
+            </RequireAuth>
+          }
+        />
+        <Route path="p/:slug" element={<PublicProfile />} />
         <Route
           path="settings"
           element={

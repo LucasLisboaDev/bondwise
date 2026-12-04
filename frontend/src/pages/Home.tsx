@@ -1,14 +1,16 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, RefreshCw } from 'lucide-react'
+import { ArrowRight, Mic, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { Orb } from '@/components/Orb'
 import { Page } from '@/components/Page'
+import { StyleOrb } from '@/components/StyleOrb'
 import { Button } from '@/components/ui/button'
 import { Card, CardEyebrow, CardText, CardTitle } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { Skeleton } from '@/components/ui/skeleton'
-import { api } from '@/lib/api'
+import { ApiError, api, type Profile } from '@/lib/api'
+import { STYLES } from '@/lib/attachment'
 
 function greeting(date = new Date()): string {
   const hour = date.getHours()
@@ -29,8 +31,42 @@ function HomeSkeleton() {
   )
 }
 
+function ProfileCard({ profile }: { profile: Profile }) {
+  const meta = STYLES[profile.attachment_style]
+  return (
+    <Card
+      className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center"
+      style={{ backgroundColor: meta.tint }}
+    >
+      <div className="flex max-w-sm flex-col gap-3">
+        <p className="text-sm font-semibold text-ink-soft">Your attachment style</p>
+        <h2 className="font-display text-5xl font-medium tracking-tight">{profile.content.title}</h2>
+        <CardText className="text-ink">{profile.content.tagline}</CardText>
+        <div className="mt-2 flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/app/profile">
+              Open my profile <ArrowRight />
+            </Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link to="/app/talk">
+              <Mic /> Talk again
+            </Link>
+          </Button>
+        </div>
+      </div>
+      <StyleOrb style={profile.attachment_style} size={132} className="self-center" />
+    </Card>
+  )
+}
+
 export function Home() {
   const me = useQuery({ queryKey: ['me'], queryFn: api.me })
+  const profile = useQuery({
+    queryKey: ['profile'],
+    queryFn: api.latestProfile,
+    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
+  })
 
   return (
     <Page className="pt-6 sm:pt-10">
@@ -52,22 +88,28 @@ export function Home() {
           </h1>
 
           <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-            <Card variant="soft" className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
-              <div className="flex max-w-sm flex-col gap-4">
-                <CardEyebrow>A ten minute talk</CardEyebrow>
-                <CardTitle className="text-2xl">Tell your guide how you connect</CardTitle>
-                <CardText>
-                  A calm conversation about the people in your life. Your profile comes from what
-                  you say here.
-                </CardText>
-                <Button asChild className="mt-2 w-fit">
-                  <Link to="/app/talk">
-                    Start talking <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-              <Orb size={128} className="self-center" />
-            </Card>
+            {profile.isPending ? (
+              <Skeleton className="h-64 rounded-card" />
+            ) : profile.data ? (
+              <ProfileCard profile={profile.data} />
+            ) : (
+              <Card variant="soft" className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+                <div className="flex max-w-sm flex-col gap-4">
+                  <CardEyebrow>Three minutes</CardEyebrow>
+                  <CardTitle className="text-2xl">Find your attachment style</CardTitle>
+                  <CardText>
+                    Bond asks five quick questions, each with four options. Your profile is ready right
+                    after the call.
+                  </CardText>
+                  <Button asChild className="mt-2 w-fit">
+                    <Link to="/app/talk">
+                      Talk to Bond <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+                <Orb size={128} className="self-center" />
+              </Card>
+            )}
 
             <Card className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-3">

@@ -1,0 +1,172 @@
+{
+  "version": "v1",
+  "scoring": {
+    "secure": {
+      "anxiety": 0,
+      "avoidance": 0
+    },
+    "anxious": {
+      "anxiety": 2,
+      "avoidance": 0
+    },
+    "avoidant": {
+      "anxiety": 0,
+      "avoidance": 2
+    },
+    "disorganized": {
+      "anxiety": 2,
+      "avoidance": 2
+    },
+    "mixed_note": "If the user picks two options, give half of each option's points. If the user answers in their own words, the agent maps it to the closest code.",
+    "max_points_per_dimension": 10,
+    "high_threshold": 5,
+    "style_rules": {
+      "secure": "anxiety < 5 and avoidance < 5",
+      "anxious": "anxiety >= 5 and avoidance < 5",
+      "avoidant": "anxiety < 5 and avoidance >= 5",
+      "disorganized": "anxiety >= 5 and avoidance >= 5"
+    },
+    "confidence_rules": {
+      "high": "4 or 5 answers share the primary style",
+      "medium": "3 answers share the primary style",
+      "low": "2 or fewer answers share the primary style, or 2 or more answers were unclear"
+    }
+  },
+  "questions": [
+    {
+      "number": 1,
+      "topic": "closeness",
+      "question": "Think of someone you feel really close to. What makes that relationship feel good to you?",
+      "options": [
+        {
+          "letter": "A",
+          "code": "anxious",
+          "text": "We talk a lot, so I always know we're okay."
+        },
+        {
+          "letter": "B",
+          "code": "secure",
+          "text": "I can count on them, and we both have our own space."
+        },
+        {
+          "letter": "C",
+          "code": "disorganized",
+          "text": "I love being close, but sometimes I pull away without knowing why."
+        },
+        {
+          "letter": "D",
+          "code": "avoidant",
+          "text": "They don't expect too much from me, and I like that freedom."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "distance",
+      "question": "When someone important to you takes longer than usual to reply, or seems a bit distant, what's closest to what you do?",
+      "options": [
+        {
+          "letter": "A",
+          "code": "secure",
+          "text": "I figure they're busy, and check in later if it lasts."
+        },
+        {
+          "letter": "B",
+          "code": "avoidant",
+          "text": "I barely notice. I'm busy with my own stuff."
+        },
+        {
+          "letter": "C",
+          "code": "anxious",
+          "text": "I start overthinking, check my phone, or text again."
+        },
+        {
+          "letter": "D",
+          "code": "disorganized",
+          "text": "I worry they're pulling away, so I pull away first."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "intimacy",
+      "question": "When a relationship gets really close emotionally, how does it usually feel for you?",
+      "options": [
+        {
+          "letter": "A",
+          "code": "avoidant",
+          "text": "A bit too much. I start wanting more space."
+        },
+        {
+          "letter": "B",
+          "code": "disorganized",
+          "text": "I want it, but part of me gets scared and pushes back."
+        },
+        {
+          "letter": "C",
+          "code": "secure",
+          "text": "Good. I enjoy it and still feel like myself."
+        },
+        {
+          "letter": "D",
+          "code": "anxious",
+          "text": "Amazing, but I worry it won't last or they'll lose interest."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "conflict",
+      "question": "Think about the last disagreement you had with someone you care about. What did you do?",
+      "options": [
+        {
+          "letter": "A",
+          "code": "anxious",
+          "text": "I needed to fix it right away. I couldn't relax until we did."
+        },
+        {
+          "letter": "B",
+          "code": "secure",
+          "text": "I said how I felt, and we talked it through."
+        },
+        {
+          "letter": "C",
+          "code": "avoidant",
+          "text": "I went quiet and gave it time to pass."
+        },
+        {
+          "letter": "D",
+          "code": "disorganized",
+          "text": "I got really upset, then shut down or wanted to leave."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "support",
+      "question": "When you're going through something hard, what do you usually do?",
+      "options": [
+        {
+          "letter": "A",
+          "code": "disorganized",
+          "text": "I want someone there, but it's hard to let them in."
+        },
+        {
+          "letter": "B",
+          "code": "avoidant",
+          "text": "I handle it myself. I don't like depending on people."
+        },
+        {
+          "letter": "C",
+          "code": "secure",
+          "text": "I reach out to someone I trust."
+        },
+        {
+          "letter": "D",
+          "code": "anxious",
+          "text": "I reach out a lot and need to hear things will be okay."
+        }
+      ]
+    }
+  ]
+}

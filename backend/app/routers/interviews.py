@@ -1,12 +1,14 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.security import get_current_user
-from app.db.models import Interview, User
+from app.db.models import Interview, Profile, User
 from app.db.session import get_db
 from app.services.elevenlabs import ElevenLabsError, request_conversation_token
 
@@ -17,14 +19,6 @@ class StartInterviewResponse(BaseModel):
     interview_id: uuid.UUID
     conversation_token: str
     dynamic_variables: dict[str, str]
-
-
-def _first_name(user: User) -> str:
-    if user.display_name:
-        first = user.display_name.strip().split(" ")[0]
-        if first:
-            return first
-    return "there"
 
 
 @router.post("/start", response_model=StartInterviewResponse)
@@ -61,5 +55,60 @@ def start_interview(
     return StartInterviewResponse(
         interview_id=interview.id,
         conversation_token=ticket.token,
-        dynamic_variables={"first_name": _first_name(user)},
+        # The agent never uses the person's name, so nothing personal is sent to ElevenLabs.
+        dynamic_variables={},
+    )
+
+
+class LinkConversationRequest(BaseModel):
+    conversation_id: str = Field(min_length=4, max_length=128)
+
+
+class InterviewStatusResponse(BaseModel):
+    interview_id: uuid.UUID
+    status: str
+    profile_id: uuid.UUID | None
+
+
+def _owned(db: Session, interview_id: uuid.UUID, user: User) -> Interview:
+    interview = db.get(Interview, interview_id)
+    if interview is None or interview.user_id != user.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Interview not found")
+    return interview
+
+
+@router.post("/{interview_id}/conversation", status_code=status.HTTP_204_NO_CONTENT)
+def link_conversation(
+    interview_id: uuid.UUID,
+    body: LinkConversationRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> None:
+    """Record the ElevenLabs conversation id the browser got, so the webhook can find us."""
+    interview = _owned(db, interview_id, user)
+    if interview.elevenlabs_conversation_id == body.conversation_id:
+        return
+    if interview.status != "in_progress":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Interview is finished")
+    interview.elevenlabs_conversation_id = body.conversation_id
+    try:
+        db.commit()
+    except IntegrityError as error:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Conversation already linked"
+        ) from error
+
+
+@router.get("/{interview_id}", response_model=InterviewStatusResponse)
+def interview_status(
+    interview_id: uuid.UUID,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> InterviewStatusResponse:
+    """Polled by the waiting screen after the call until the profile is ready."""
+    interview = _owned(db, interview_id, user)
+    profile_id = db.scalar(select(Profile.id).where(Profile.interview_id == interview.id))
+    return InterviewStatusResponse(
+        interview_id=interview.id, status=interview.status, profile_id=profile_id
     )

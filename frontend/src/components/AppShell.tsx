@@ -13,7 +13,7 @@ function NavItem({ to, children }: { to: string; children: string }) {
       end
       className={({ isActive }) =>
         cn(
-          'rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300',
+          'rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 sm:px-4',
           isActive ? 'bg-surface text-ink shadow-soft' : 'text-ink-soft hover:text-ink',
         )
       }
@@ -38,11 +38,12 @@ export function AppShell() {
       </a>
 
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
-        <Logo />
-        <nav className="flex items-center gap-1" aria-label="Main">
+        <Logo compact={signedIn} />
+        <nav className="flex items-center gap-0.5 sm:gap-1" aria-label="Main">
           {signedIn ? (
             <>
               <NavItem to="/app">Home</NavItem>
+              <NavItem to="/app/profile">Profile</NavItem>
               <NavItem to="/settings">Settings</NavItem>
             </>
           ) : (

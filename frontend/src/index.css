@@ -26,6 +26,8 @@
   --anxious-tint: #fdeccd;
   --avoidant: #5b8def;
   --avoidant-tint: #dfe8fc;
+  --disorganized: #e0679a;
+  --disorganized-tint: #fbe1ec;
 
   --danger-ink: #a2463c;
   --danger-tint: #fbe7e3;
@@ -55,6 +57,7 @@
   --secure-tint: #183a30;
   --anxious-tint: #3a2f17;
   --avoidant-tint: #1c2a46;
+  --disorganized-tint: #3a1f2d;
 
   --danger-ink: #f0a69b;
   --danger-tint: #3a1f22;
@@ -87,6 +90,8 @@
   --color-anxious-tint: var(--anxious-tint);
   --color-avoidant: var(--avoidant);
   --color-avoidant-tint: var(--avoidant-tint);
+  --color-disorganized: var(--disorganized);
+  --color-disorganized-tint: var(--disorganized-tint);
 
   --color-danger-ink: var(--danger-ink);
   --color-danger-tint: var(--danger-tint);
