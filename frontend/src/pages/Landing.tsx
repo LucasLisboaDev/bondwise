@@ -1,12 +1,25 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, AudioLines, Mic, Sparkles, UserRound } from 'lucide-react'
+import {
+  AudioLines,
+  BriefcaseBusiness,
+  Heart,
+  HeartHandshake,
+  House,
+  Lock,
+  MessageSquareText,
+  Mic,
+  Share2,
+  Sparkles,
+  UserRound,
+  Users,
+} from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '@/auth/AuthProvider'
 import { BondMap } from '@/components/BondMap'
-import { Orb } from '@/components/Orb'
+import { Faq, SectionTitle, StartCta, type FaqItem } from '@/components/marketing'
 import { Page } from '@/components/Page'
 import { StyleOrb } from '@/components/StyleOrb'
 import { Button } from '@/components/ui/button'
@@ -32,6 +45,194 @@ const STEPS: { icon: ReactNode; title: string; body: string }[] = [
     body: 'Your style, why you got it, how you connect, and one small thing to try this week.',
   },
 ]
+
+const FAQ: FaqItem[] = [
+  {
+    question: 'Is Bondwise therapy?',
+    answer:
+      'No. Bondwise is a self reflection and coaching tool. It helps you notice your patterns and practice small changes. It does not diagnose anything, and it is not a replacement for a therapist.',
+  },
+  {
+    question: 'How accurate can five questions be?',
+    answer:
+      'Five questions give a clear first read of your strongest pull, not a final verdict. Each answer is scored on the two dimensions researchers use, anxiety and avoidance, and your profile says how confident the result is. You can talk to Bond again any time.',
+  },
+  {
+    question: 'What happens to my voice and answers?',
+    answer:
+      'Bond records which option you picked for each question. Your profile is built from those answers. Transcripts are only kept if they are encrypted, and you can delete everything from your settings.',
+  },
+  {
+    question: 'Who can see my profile?',
+    answer:
+      'Only you, until you tap share. A shared link shows your style, summary and traits, never your answers or the reasons behind them, and you can turn sharing off at any time.',
+  },
+  {
+    question: 'Is it only about romantic relationships?',
+    answer:
+      'No. The questions cover the people close to you in general: partners, friends, family and the people you work with. Many people find they connect differently with each.',
+  },
+]
+
+function Mission() {
+  return (
+    <section className="mt-20 grid gap-10 sm:mt-28 lg:grid-cols-[1fr_1.1fr] lg:gap-16" aria-labelledby="mission-title">
+      <h2 id="mission-title" className="font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl">
+        Most of us repeat the same pattern with every person we love.
+      </h2>
+      <div className="flex flex-col gap-5 text-[17px] leading-relaxed text-ink-soft">
+        <p>
+          We go quiet when a partner gets upset. We text a friend three times when they don’t reply. We
+          avoid the hard talk with a parent or a manager. Attachment research explains a lot of this,
+          but it lives in books and quizzes that hand you a label and leave you alone with it.
+        </p>
+        <p className="text-ink">
+          Bondwise turns that research into something you can use. A short conversation shows your
+          pattern, the reasons behind it, and one small thing to try this week, so the insight turns
+          into better conversations with real people.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+const FEATURES: { icon: ReactNode; title: string; body: string; wide?: boolean }[] = [
+  {
+    icon: <Mic />,
+    title: 'A conversation, not a form',
+    body: 'Talk with Bond, our voice guide, for about three minutes. Every question has four options, so you never have to search for words.',
+    wide: true,
+  },
+  {
+    icon: <Sparkles />,
+    title: 'Your style, with reasons',
+    body: 'See your attachment style and the exact answers that shaped it.',
+  },
+  {
+    icon: <Heart />,
+    title: 'How you connect',
+    body: 'Three traits that describe how you show up with the people in your life.',
+  },
+  {
+    icon: <Share2 />,
+    title: 'Made to share',
+    body: 'Post a story card to Instagram or send your link on WhatsApp, and invite friends to find theirs.',
+  },
+  {
+    icon: <Lock />,
+    title: 'Private by design',
+    body: 'Your answers never leave your profile. Sharing is your choice and can be turned off any time.',
+  },
+]
+
+function WhatYouGet() {
+  return (
+    <section className="mt-20 sm:mt-28" aria-labelledby="features-title">
+      <SectionTitle
+        id="features-title"
+        title="What you get"
+        lead="Everything Bondwise does today, in the order you experience it."
+      />
+      <div className="mt-10 grid gap-4 md:grid-cols-3">
+        {FEATURES.map((feature) => (
+          <div
+            key={feature.title}
+            className={cn(
+              'flex flex-col gap-4 rounded-[32px] p-7',
+              feature.wide ? 'bg-ink text-bg md:col-span-2' : 'bg-surface shadow-soft',
+            )}
+          >
+            <span
+              className={cn(
+                'grid size-12 place-items-center rounded-2xl [&_svg]:size-6',
+                feature.wide ? 'bg-bg/10 text-bg' : 'bg-accent-tint text-accent',
+              )}
+            >
+              {feature.icon}
+            </span>
+            <p className="text-xl font-bold tracking-tight">{feature.title}</p>
+            <p className={cn('max-w-md text-[15px] leading-relaxed', feature.wide ? 'text-bg/75' : 'text-ink-soft')}>
+              {feature.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const RELATIONSHIPS: { icon: ReactNode; label: string; line: string }[] = [
+  { icon: <HeartHandshake />, label: 'Partners', line: 'Why small silences feel so loud.' },
+  { icon: <Users />, label: 'Friends', line: 'Who you call when life gets hard.' },
+  { icon: <House />, label: 'Family', line: 'The patterns you learned first.' },
+  { icon: <BriefcaseBusiness />, label: 'Work', line: 'How you handle feedback and conflict.' },
+]
+
+const ROADMAP = [
+  {
+    title: 'Daily coach',
+    body: 'A one minute check in each day and one small practice that fits your pattern.',
+    status: 'Building now',
+  },
+  {
+    title: 'Message coach',
+    body: 'Paste a text before you send it and see how it might land, with a calmer rewrite.',
+    status: 'Next',
+  },
+  {
+    title: 'Compare with a friend',
+    body: 'Overlay two maps and learn how the two of you communicate best.',
+    status: 'Later',
+  },
+]
+
+function Roadmap() {
+  return (
+    <section className="mt-20 grid gap-12 sm:mt-28 lg:grid-cols-[1fr_1.2fr]" aria-labelledby="for-title">
+      <div className="flex flex-col gap-6">
+        <SectionTitle
+          id="for-title"
+          title="For every relationship"
+          lead="Attachment is not only about dating. Bond asks about the people close to you in general."
+        />
+        <ul className="grid grid-cols-2 gap-3">
+          {RELATIONSHIPS.map((item) => (
+            <li key={item.label} className="flex flex-col gap-2 rounded-[28px] bg-surface p-5 shadow-soft">
+              <span className="text-accent [&_svg]:size-6" aria-hidden>
+                {item.icon}
+              </span>
+              <p className="font-bold">{item.label}</p>
+              <p className="text-sm leading-relaxed text-ink-soft">{item.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-6 rounded-[36px] bg-surface-soft p-7 sm:p-10">
+        <div className="flex items-center gap-3">
+          <MessageSquareText className="size-6 text-accent" aria-hidden />
+          <h3 className="font-display text-3xl font-medium tracking-tight">Where Bondwise is going</h3>
+        </div>
+        <p className="text-[15px] leading-relaxed text-ink-soft">
+          Your profile is the start. Next, Bondwise helps in the moments that matter: before a hard
+          conversation, and right before you hit send.
+        </p>
+        <ol className="flex flex-col gap-4">
+          {ROADMAP.map((item) => (
+            <li key={item.title} className="flex flex-col gap-1.5 rounded-3xl bg-surface p-5 shadow-soft">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-lg font-bold tracking-tight">{item.title}</p>
+                <span className="shrink-0 rounded-full bg-accent-tint px-3 py-1 text-xs font-semibold text-ink">
+                  {item.status}
+                </span>
+              </div>
+              <p className="text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
 
 function StyleCaption({ style }: { style: AttachmentStyle | null }) {
   const reduceMotion = useReducedMotion()
@@ -272,6 +473,10 @@ export function Landing() {
 
       <TryAQuestion />
 
+      <Mission />
+
+      <WhatYouGet />
+
       <section className="mt-20 grid items-center gap-14 sm:mt-28 lg:grid-cols-[1fr_1fr]" aria-labelledby="how-title">
         <div className="flex flex-col gap-8">
           <h2 id="how-title" className="font-display text-4xl font-medium tracking-tight sm:text-5xl">
@@ -303,7 +508,10 @@ export function Landing() {
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">
           None of these is good or bad. They are patterns we learn early, and they can shift with
-          practice. Knowing yours is the first step.
+          practice. Knowing yours is the first step.{' '}
+          <Link to="/styles" className="font-semibold text-ink underline-offset-4 hover:underline">
+            Read about each style
+          </Link>
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {STYLE_ORDER.map((style) => (
@@ -322,20 +530,16 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="mt-20 flex flex-col items-center gap-6 rounded-[40px] bg-ink px-6 py-14 text-center text-bg sm:mt-28 sm:py-20">
-        <Orb size={120} />
-        <h2 className="max-w-2xl font-display text-4xl font-medium tracking-tight sm:text-6xl">
-          Five questions. One clearer picture of you.
-        </h2>
-        <p className="max-w-md text-[15px] leading-relaxed text-bg/70">
-          Three minutes with Bond. Your profile is ready the moment you hang up.
-        </p>
-        <Button asChild size="lg" variant="warm">
-          <Link to={startHref}>
-            Talk to Bond <ArrowRight />
-          </Link>
-        </Button>
+      <Roadmap />
+
+      <section className="mt-20 sm:mt-28" aria-labelledby="faq-title">
+        <SectionTitle id="faq-title" title="Questions people ask" />
+        <div className="mt-8">
+          <Faq items={FAQ} />
+        </div>
       </section>
+
+      <StartCta />
     </Page>
   )
 }

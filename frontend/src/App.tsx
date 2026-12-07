@@ -2,7 +2,10 @@ import { Route, Routes } from 'react-router-dom'
 
 import { RequireAuth } from '@/auth/RequireAuth'
 import { AppShell } from '@/components/AppShell'
+import { About } from '@/pages/About'
+import { Contact } from '@/pages/Contact'
 import { Home } from '@/pages/Home'
+import { HowItWorks } from '@/pages/HowItWorks'
 import { Interview } from '@/pages/Interview'
 import { Landing } from '@/pages/Landing'
 import { Login } from '@/pages/Login'
@@ -11,6 +14,7 @@ import { Profile } from '@/pages/Profile'
 import { PublicProfile } from '@/pages/PublicProfile'
 import { Settings } from '@/pages/Settings'
 import { Styleguide } from '@/pages/Styleguide'
+import { Styles } from '@/pages/Styles'
 
 export default function App() {
   return (
@@ -25,6 +29,10 @@ export default function App() {
       />
       <Route element={<AppShell />}>
         <Route index element={<Landing />} />
+        <Route path="how-it-works" element={<HowItWorks />} />
+        <Route path="styles" element={<Styles />} />
+        <Route path="about" element={<About />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="login" element={<Login />} />
         <Route path="styleguide" element={<Styleguide />} />
         <Route

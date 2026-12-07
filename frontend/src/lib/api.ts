@@ -120,6 +120,16 @@ export type PublicProfile = {
   strengths: string[]
 }
 
+export type ContactTopic = 'feedback' | 'partnership' | 'press' | 'hiring' | 'other'
+
+export type ContactMessage = {
+  name: string
+  email: string
+  topic: ContactTopic
+  message: string
+  website: string
+}
+
 export const api = {
   me: () => apiFetch<Me>('/me'),
   startInterview: () => apiFetch<InterviewStart>('/interviews/start', { method: 'POST' }),
@@ -134,6 +144,8 @@ export const api = {
   shareProfile: () => apiFetch<ShareLink>('/profiles/latest/share', { method: 'POST' }),
   stopSharing: () => apiFetch<void>('/profiles/latest/share', { method: 'DELETE' }),
   publicProfile: (slug: string) => apiFetch<PublicProfile>(`/public/profiles/${slug}`),
+  sendContact: (body: ContactMessage) =>
+    apiFetch<{ status: string }>('/contact', { method: 'POST', body: JSON.stringify(body) }),
 }
 
 /** The link people share. It points at the API so chat apps get a rich preview. */
