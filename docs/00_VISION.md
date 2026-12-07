@@ -2,7 +2,7 @@
 
 ## The one line pitch
 
-Talk for ten minutes, understand how you love, trust and pull away, then get a little better at it every day.
+Three minutes with Bond. See how you love, trust and pull away.
 
 ## The problem
 

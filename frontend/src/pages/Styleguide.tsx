@@ -216,7 +216,7 @@ export function Styleguide() {
           <Card variant="glow" className="flex flex-col gap-3">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/75">Glow</p>
             <p className="text-xl font-bold tracking-tight">Ready when you are</p>
-            <p className="text-[15px] leading-relaxed text-white/80">A ten minute conversation about the people in your life.</p>
+            <p className="text-[15px] leading-relaxed text-white/80">Three minutes with the people in your life.</p>
             <Button variant="secondary" size="sm" className="mt-auto w-fit">
               <Mic /> Start
             </Button>

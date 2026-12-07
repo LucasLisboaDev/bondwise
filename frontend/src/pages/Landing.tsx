@@ -228,8 +228,8 @@ export function Landing() {
             How do you love, trust and pull away?
           </motion.h1>
           <p className="max-w-md text-lg leading-relaxed text-ink-soft">
-            Talk to Bond for three minutes. Then see your attachment style, why you got it, and how you
-            show up with the people in your life.
+            Three minutes with Bond. Five short questions, then a clear picture of how you love, trust
+            and pull away.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
@@ -328,7 +328,7 @@ export function Landing() {
           Five questions. One clearer picture of you.
         </h2>
         <p className="max-w-md text-[15px] leading-relaxed text-bg/70">
-          Free, about three minutes, and your profile is ready the moment you hang up.
+          Three minutes with Bond. Your profile is ready the moment you hang up.
         </p>
         <Button asChild size="lg" variant="warm">
           <Link to={startHref}>
